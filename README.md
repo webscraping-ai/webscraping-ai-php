@@ -45,12 +45,12 @@ $html = $client->html(url: 'https://example.com');
 $text = $client->text(url: 'https://example.com');
 
 // HTML for one selector
-$h1 = $client->selected(url: 'https://example.com', selector: 'h1');
+$title = $client->selected(url: 'https://example.com', selector: 'title');
 
 // HTML for multiple selectors (returns array)
 $chunks = $client->selectedMultiple(
     url: 'https://example.com',
-    selectors: ['h1', 'p', 'a'],
+    selectors: ['title', 'p'],
 );
 
 // LLM question over a page
@@ -75,7 +75,7 @@ $page = $client->data(url: 'https://books.toscrape.com/catalogue/a-light-in-the-
 $account = $client->account();
 ```
 
-All optional parameters are PHP named arguments in camelCase (`headers`, `timeout`, `js`, `jsTimeout`, `waitFor`, `proxy`, `country`, `customProxy`, `device`, `errorOn404`, `errorOnRedirect`, `jsScript`, …); the client sends them as the API's snake_case query parameters (`js_timeout`, `wait_for`, …), e.g. `$client->html(url: 'https://example.com', jsTimeout: 5000, waitFor: 'h1')`. See [the API docs](https://webscraping.ai/docs) for the full parameter reference.
+All optional parameters are PHP named arguments in camelCase (`headers`, `timeout`, `js`, `jsTimeout`, `waitFor`, `proxy`, `country`, `customProxy`, `device`, `errorOn404`, `errorOnRedirect`, `jsScript`, …); the client sends them as the API's snake_case query parameters (`js_timeout`, `wait_for`, …), e.g. `$client->html(url: 'https://example.com', jsTimeout: 5000, waitFor: 'p')`. See [the API docs](https://webscraping.ai/docs) for the full parameter reference.
 
 ## Search engine results (SERP)
 
@@ -240,7 +240,7 @@ All SDK-originated exceptions implement the marker interface `WebScrapingAI\Exce
 The client returns whatever the API returns — it does not normalise or unwrap. Worth knowing:
 
 - `fields()` returns `['result' => [...fields...]]`: the API wraps the extracted fields under a `result` key, and every value is a string or `null`.
-- `selectedMultiple()` returns `array<int, array<int, string>>` — an outer wrapper containing all matched chunks concatenated. This one is an upstream spec/server drift; the official Ruby and Python clients return the same shape.
+- `selectedMultiple()` returns `array<int, array<int, string>>`. The OpenAPI spec documents one inner array per selector, in request order, but the API currently returns a single inner array holding every match in document order (a known server bug), so handle both shapes. The official Ruby and Python clients return the same shape.
 
 ## Migration from 3.x
 
