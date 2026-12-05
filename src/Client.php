@@ -340,9 +340,10 @@ final class Client
     /**
      * Fetch HTML of multiple page areas selected by CSS selectors.
      *
-     * Note: the live API returns `Array<Array<string>>` (a single outer wrapper
-     * containing all matches concatenated), which differs from the OpenAPI
-     * `SelectedAreas` schema. The client returns whatever the API returns.
+     * Note: the OpenAPI `SelectedAreas` schema documents one inner array per
+     * selector, in request order, but the live API currently returns a single
+     * inner array holding every match in document order (a known server bug),
+     * so handle both shapes. The client returns whatever the API returns.
      *
      * @param list<string>|null          $selectors CSS selectors. Empty/null omits the parameter; the API never
      *                                             returns the whole page, so pass at least one selector.

@@ -67,12 +67,12 @@ $cases = [
         return [$r, nonEmpty($r) ? null : 'empty result'];
     },
     'selected' => function () use ($client, $target) {
-        $r = $client->selected(url: $target, selector: 'h1', js: false, proxy: 'datacenter');
+        $r = $client->selected(url: $target, selector: 'title', js: false, proxy: 'datacenter');
 
         return [$r, nonEmpty($r) ? null : 'empty result'];
     },
     'selected_multiple' => function () use ($client, $target) {
-        $r = $client->selectedMultiple(url: $target, selectors: ['h1', 'p'], js: false, proxy: 'datacenter');
+        $r = $client->selectedMultiple(url: $target, selectors: ['title', 'p'], js: false, proxy: 'datacenter');
         $anyMatch = false;
         foreach ($r as $inner) {
             if (nonEmpty($inner)) {
