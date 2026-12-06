@@ -965,6 +965,31 @@ final class ClientTest extends TestCase
         }
     }
 
+    public function testAiErrorBodyWithOnlyErrorKeyUsesItAsMessage(): void
+    {
+        $this->http->addResponse(new Response(400, ['Content-Type' => 'application/json'], '{"error":"Invalid question"}'));
+
+        try {
+            $this->client->question(url: 'https://example.com', question: '');
+            self::fail('Expected BadRequestException');
+        } catch (BadRequestException $exception) {
+            self::assertSame(400, $exception->status);
+            self::assertSame('Invalid question', $exception->getMessage());
+        }
+    }
+
+    public function testErrorBodyWithoutMessageOrErrorFallsBackToHttpStatus(): void
+    {
+        $this->http->addResponse(new Response(502, ['Content-Type' => 'application/json'], '{"detail":"x"}'));
+
+        try {
+            $this->client->html(url: 'https://example.com');
+            self::fail('Expected ApiException');
+        } catch (ApiException $exception) {
+            self::assertSame('HTTP 502', $exception->getMessage());
+        }
+    }
+
     public function testServerExceptionExposesNestedEnvelope(): void
     {
         $body = json_encode([
