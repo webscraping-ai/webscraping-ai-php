@@ -256,8 +256,9 @@ final class Client
      * Fetch the target page as Markdown (boilerplate stripped; headings, lists and links kept).
      *
      * @param array<string, string>|null $headers HTTP headers forwarded to the target page.
-     * @return string|array<int|string, mixed> Plain text by default; decoded JSON when `text_format` is `"json"`;
-     *                                         XML string when `text_format` is `"xml"`.
+     * @return string|array<int|string, mixed> Markdown string by default; decoded JSON when `text_format` is `"json"`;
+     *                                         XML string when `text_format` is `"xml"` (both wrap the same Markdown
+     *                                         with the page title and description).
      */
     public function text(
         string $url,
