@@ -253,7 +253,7 @@ final class Client
     }
 
     /**
-     * Fetch the visible text of the target page.
+     * Fetch the target page as Markdown (boilerplate stripped; headings, lists and links kept).
      *
      * @param array<string, string>|null $headers HTTP headers forwarded to the target page.
      * @return string|array<int|string, mixed> Plain text by default; decoded JSON when `text_format` is `"json"`;
@@ -687,9 +687,14 @@ final class Client
         $envelope = $this->tryDecodeEnvelope($body);
 
         $exceptionClass = self::STATUS_TO_EXCEPTION[$status] ?? ApiException::class;
-        $message = is_string($envelope['message'] ?? null) && $envelope['message'] !== ''
-            ? $envelope['message']
-            : "HTTP {$status}";
+        // /ai/* error bodies carry only `error` (e.g. 400 {"error":"Invalid question"}).
+        $message = "HTTP {$status}";
+        foreach (['message', 'error'] as $key) {
+            if (is_string($envelope[$key] ?? null) && $envelope[$key] !== '') {
+                $message = $envelope[$key];
+                break;
+            }
+        }
         $statusCode = isset($envelope['status_code']) && is_int($envelope['status_code'])
             ? $envelope['status_code']
             : null;

@@ -5,7 +5,7 @@
 
 Official PHP client for the [WebScraping.AI](https://webscraping.ai) API.
 
-The API gives you LLM-powered scraping tools with Chromium JavaScript rendering, rotating proxies, and built-in HTML parsing — full HTML, visible text, selected page areas, AI-extracted fields, and free-form question answering over any URL.
+The API gives you LLM-powered scraping tools with Chromium JavaScript rendering, rotating proxies, and built-in HTML parsing — full HTML, page text as Markdown, selected page areas, AI-extracted fields, and free-form question answering over any URL.
 
 ## Requirements
 
@@ -41,7 +41,7 @@ $client = new Client(apiKey: getenv('WEBSCRAPING_AI_KEY'));
 // Full HTML
 $html = $client->html(url: 'https://example.com');
 
-// Visible text
+// Page as Markdown (boilerplate stripped)
 $text = $client->text(url: 'https://example.com');
 
 // HTML for one selector
