@@ -240,7 +240,7 @@ All SDK-originated exceptions implement the marker interface `WebScrapingAI\Exce
 The client returns whatever the API returns — it does not normalise or unwrap. Worth knowing:
 
 - `fields()` returns `['result' => [...fields...]]`: the API wraps the extracted fields under a `result` key, and every value is a string or `null`.
-- `selectedMultiple()` returns `array<int, array<int, string>>`. The OpenAPI spec documents one inner array per selector, in request order, but the API currently returns a single inner array holding every match in document order (a known server bug), so handle both shapes. The official Ruby and Python clients return the same shape.
+- `selectedMultiple()` returns `array<int, array<int, string>>`. It holds one inner array per selector, in request order, each with the HTML of every element that selector matched. The official Ruby and Python clients return the same shape.
 
 ## Migration from 3.x
 
