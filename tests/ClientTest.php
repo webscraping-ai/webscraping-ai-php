@@ -180,7 +180,7 @@ final class ClientTest extends TestCase
 
     public function testSelectedMultipleSerializesFormExplodeWithoutBrackets(): void
     {
-        $payload = json_encode([['<h1>x</h1>', '<p>y</p>']], JSON_THROW_ON_ERROR);
+        $payload = json_encode([['x'], ['y']], JSON_THROW_ON_ERROR);
         $this->http->addResponse(new Response(200, ['Content-Type' => 'application/json'], $payload));
 
         $result = $this->client->selectedMultiple(
@@ -188,7 +188,7 @@ final class ClientTest extends TestCase
             selectors: ['h1', 'p'],
         );
 
-        self::assertSame([['<h1>x</h1>', '<p>y</p>']], $result);
+        self::assertSame([['x'], ['y']], $result);
 
         $rawQuery = $this->lastRequest()->getUri()->getQuery();
         self::assertStringContainsString('selectors=h1', $rawQuery);
@@ -962,6 +962,31 @@ final class ClientTest extends TestCase
             self::assertInstanceOf($expectedClass, $exception);
             self::assertSame($status, $exception->status);
             self::assertSame('Some error', $exception->getMessage());
+        }
+    }
+
+    public function testAiErrorBodyWithOnlyErrorKeyUsesItAsMessage(): void
+    {
+        $this->http->addResponse(new Response(400, ['Content-Type' => 'application/json'], '{"error":"Invalid question"}'));
+
+        try {
+            $this->client->question(url: 'https://example.com', question: '');
+            self::fail('Expected BadRequestException');
+        } catch (BadRequestException $exception) {
+            self::assertSame(400, $exception->status);
+            self::assertSame('Invalid question', $exception->getMessage());
+        }
+    }
+
+    public function testErrorBodyWithoutMessageOrErrorFallsBackToHttpStatus(): void
+    {
+        $this->http->addResponse(new Response(502, ['Content-Type' => 'application/json'], '{"detail":"x"}'));
+
+        try {
+            $this->client->html(url: 'https://example.com');
+            self::fail('Expected ApiException');
+        } catch (ApiException $exception) {
+            self::assertSame('HTTP 502', $exception->getMessage());
         }
     }
 

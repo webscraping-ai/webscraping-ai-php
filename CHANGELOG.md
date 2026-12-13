@@ -8,12 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Changed
 
+- Error messages fall back to the body's `error` field before `HTTP <status>`, so `/ai/*` errors (e.g. 400 `{"error":"Invalid question"}`) keep their text.
+- Docs: `text()` returns the page as Markdown (boilerplate stripped), not "visible text".
 - Docs: `data()`'s `country` has no fixed `us` default. Without it, Indeed country sites (e.g. `uk.indeed.com`) use that site's country and everything else uses `us`; some dedicated parsers ignore it.
 - Docs: the README now lists the page options by their real camelCase named-argument names (`jsTimeout`, `waitFor`, `customProxy`, …), so copied calls work.
 - Docs: `selectedMultiple()`'s `$selectors` docblock no longer claims an empty list returns the whole page (the API never does).
 - Docs: the `/data` example shows the live output (`type` `book`, `currency` `£`), and the `/data` error notes cover the retryable 500 `timeout` and `ai_unavailable` (not charged).
 - Docs: the `fields()` `result` wrapper is documented in the API spec now, so it is no longer described as a divergence; every value is a string or `null`.
-- Docs: example.com no longer has an `<h1>` (or, without JS, any `<a>`), so the README and `bin/smoke.php` select `title` (and `title`, `p`); the `selectedMultiple()` shape note now says the spec documents one array per selector while the API currently returns one array with every match (server bug).
+- Docs: example.com no longer has an `<h1>` (or, without JS, any `<a>`), so the README and `bin/smoke.php` select `title` (and `title`, `p`); the `selectedMultiple()` shape note now says the response holds one array per selector, in request order.
 - `bin/smoke.php`: the `/data` any-site check also accepts a 500 `ai_unavailable`.
 
 ## [4.3.0] — 2026-10-24

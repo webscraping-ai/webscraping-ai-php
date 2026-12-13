@@ -5,7 +5,7 @@
 
 Official PHP client for the [WebScraping.AI](https://webscraping.ai) API.
 
-The API gives you LLM-powered scraping tools with Chromium JavaScript rendering, rotating proxies, and built-in HTML parsing — full HTML, visible text, selected page areas, AI-extracted fields, and free-form question answering over any URL.
+The API gives you LLM-powered scraping tools with Chromium JavaScript rendering, rotating proxies, and built-in HTML parsing — full HTML, page text as Markdown, selected page areas, AI-extracted fields, and free-form question answering over any URL.
 
 ## Requirements
 
@@ -41,7 +41,7 @@ $client = new Client(apiKey: getenv('WEBSCRAPING_AI_KEY'));
 // Full HTML
 $html = $client->html(url: 'https://example.com');
 
-// Visible text
+// Page as Markdown (boilerplate stripped)
 $text = $client->text(url: 'https://example.com');
 
 // HTML for one selector
@@ -240,7 +240,7 @@ All SDK-originated exceptions implement the marker interface `WebScrapingAI\Exce
 The client returns whatever the API returns — it does not normalise or unwrap. Worth knowing:
 
 - `fields()` returns `['result' => [...fields...]]`: the API wraps the extracted fields under a `result` key, and every value is a string or `null`.
-- `selectedMultiple()` returns `array<int, array<int, string>>`. The OpenAPI spec documents one inner array per selector, in request order, but the API currently returns a single inner array holding every match in document order (a known server bug), so handle both shapes. The official Ruby and Python clients return the same shape.
+- `selectedMultiple()` returns `array<int, array<int, string>>`. It holds one inner array per selector, in request order, each with the inner HTML of every element that selector matched (empty when nothing matches). The official Ruby and Python clients return the same shape.
 
 ## Migration from 3.x
 

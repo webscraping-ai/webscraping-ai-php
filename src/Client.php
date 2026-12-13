@@ -253,11 +253,12 @@ final class Client
     }
 
     /**
-     * Fetch the visible text of the target page.
+     * Fetch the target page as Markdown (boilerplate stripped; headings, lists and links kept).
      *
      * @param array<string, string>|null $headers HTTP headers forwarded to the target page.
-     * @return string|array<int|string, mixed> Plain text by default; decoded JSON when `text_format` is `"json"`;
-     *                                         XML string when `text_format` is `"xml"`.
+     * @return string|array<int|string, mixed> Markdown string by default; decoded JSON when `text_format` is `"json"`;
+     *                                         XML string when `text_format` is `"xml"` (both wrap the same Markdown
+     *                                         with the page title and description).
      */
     public function text(
         string $url,
@@ -340,10 +341,9 @@ final class Client
     /**
      * Fetch HTML of multiple page areas selected by CSS selectors.
      *
-     * Note: the OpenAPI `SelectedAreas` schema documents one inner array per
-     * selector, in request order, but the live API currently returns a single
-     * inner array holding every match in document order (a known server bug),
-     * so handle both shapes. The client returns whatever the API returns.
+     * Returns one inner array per selector, in request order, each holding the
+     * inner HTML of every element that selector matched (empty when nothing
+     * matches). The client returns whatever the API returns.
      *
      * @param list<string>|null          $selectors CSS selectors. Empty/null omits the parameter; the API never
      *                                             returns the whole page, so pass at least one selector.
@@ -687,9 +687,14 @@ final class Client
         $envelope = $this->tryDecodeEnvelope($body);
 
         $exceptionClass = self::STATUS_TO_EXCEPTION[$status] ?? ApiException::class;
-        $message = is_string($envelope['message'] ?? null) && $envelope['message'] !== ''
-            ? $envelope['message']
-            : "HTTP {$status}";
+        // /ai/* error bodies carry only `error` (e.g. 400 {"error":"Invalid question"}).
+        $message = "HTTP {$status}";
+        foreach (['message', 'error'] as $key) {
+            if (is_string($envelope[$key] ?? null) && $envelope[$key] !== '') {
+                $message = $envelope[$key];
+                break;
+            }
+        }
         $statusCode = isset($envelope['status_code']) && is_int($envelope['status_code'])
             ? $envelope['status_code']
             : null;
