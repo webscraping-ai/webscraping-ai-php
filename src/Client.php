@@ -342,8 +342,8 @@ final class Client
      * Fetch HTML of multiple page areas selected by CSS selectors.
      *
      * Returns one inner array per selector, in request order, each holding the
-     * HTML of every element that selector matched. The client returns whatever
-     * the API returns.
+     * inner HTML of every element that selector matched (empty when nothing
+     * matches). The client returns whatever the API returns.
      *
      * @param list<string>|null          $selectors CSS selectors. Empty/null omits the parameter; the API never
      *                                             returns the whole page, so pass at least one selector.

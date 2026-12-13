@@ -180,7 +180,7 @@ final class ClientTest extends TestCase
 
     public function testSelectedMultipleSerializesFormExplodeWithoutBrackets(): void
     {
-        $payload = json_encode([['<h1>x</h1>', '<p>y</p>']], JSON_THROW_ON_ERROR);
+        $payload = json_encode([['x'], ['y']], JSON_THROW_ON_ERROR);
         $this->http->addResponse(new Response(200, ['Content-Type' => 'application/json'], $payload));
 
         $result = $this->client->selectedMultiple(
@@ -188,7 +188,7 @@ final class ClientTest extends TestCase
             selectors: ['h1', 'p'],
         );
 
-        self::assertSame([['<h1>x</h1>', '<p>y</p>']], $result);
+        self::assertSame([['x'], ['y']], $result);
 
         $rawQuery = $this->lastRequest()->getUri()->getQuery();
         self::assertStringContainsString('selectors=h1', $rawQuery);
