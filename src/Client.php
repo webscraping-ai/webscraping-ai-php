@@ -406,10 +406,12 @@ final class Client
      * @param string|null $gl       Two-letter country code. Defaults to the country of `location`,
      *                              `lat`/`lon` or `uule`, otherwise `"us"`.
      * @param string|null $hl       Two-letter language code (API default `"en"`).
-     * @param int|null    $page     Results page number, 1-based (API default 1). Must be >= 1; the
-     *                              server rejects > 100 with a 400 (not billed).
+     * @param int|null    $page     Results page number, 1 to 3 (API default 1). Must be >= 1; the
+     *                              server rejects > 3 with a 400 (not billed), since Google requires
+     *                              sign-in beyond page 3.
      * @param int|null    $pages    Number of consecutive pages to fetch from `page` on, as one
-     *                              de-duplicated list (server: 1 to 5). Must be >= 1.
+     *                              de-duplicated list (server: 1 to 3; a run that would go past page 3
+     *                              stops there, with `pagination.pages_capped` true). Must be >= 1.
      * @param string|null $location Where the search runs from: a name such as `"Austin,Texas,United States"`
      *                              or `"Austin, TX"`, or an id from serpLocations(). Sent as given; an
      *                              unknown name is a 400 (not billed).
