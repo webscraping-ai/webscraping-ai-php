@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Docs: the `fields()` `result` wrapper is documented in the API spec now, so it is no longer described as a divergence; every value is a string or `null`.
 - Docs: example.com no longer has an `<h1>` (or, without JS, any `<a>`), so the README and `bin/smoke.php` select `title` (and `title`, `p`); the `selectedMultiple()` shape note now says the response holds one array per selector, in request order.
 - `bin/smoke.php`: the `/data` any-site check also accepts a 500 `ai_unavailable`.
-- Docs: `serp()`'s `page` is 1–3, not 1–100. Google requires sign-in beyond page 3, so the server rejects a higher `page` with a 400 (not billed). `pages` is 1–3: a run that would go past page 3 stops there, is billed for the pages returned and has `pagination.pages_capped` set to `true`; `pagination.next` is absent after page 3. No client-side range checks.
+- Docs: `serp()` no longer states numeric `page`/`pages` limits (the old 1–100 and 1–5 were wrong); the current limits are in the API docs (https://webscraping.ai/docs#serp). The `pagination` key list mentions `pages_capped` (`true` when the API stopped a `pages` run at its page limit).
 
 ## [4.3.0] — 2026-10-24
 ### Added

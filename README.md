@@ -79,9 +79,9 @@ All optional parameters are PHP named arguments in camelCase (`headers`, `timeou
 
 ## Search engine results (SERP)
 
-`serp()` returns parsed Google results for a query. It is query-shaped rather than URL-shaped, so none of the page-scraping parameters above apply. The options are `q` (required), `engine` (`"google"`, the default), `gl` (country), `hl` (language, default `"en"`), `page` (1–3, 10 results per page; Google requires sign-in beyond page 3, so the server rejects higher values with a 400, not billed), `pages`, `location`, `uule`, `lat`, `lon` and `radius`. Billed per results page returned (see [pricing](https://webscraping.ai/docs#serp)); failed searches are not charged.
+`serp()` returns parsed Google results for a query. It is query-shaped rather than URL-shaped, so none of the page-scraping parameters above apply. The options are `q` (required), `engine` (`"google"`, the default), `gl` (country), `hl` (language, default `"en"`), `page` (results page to fetch, 10 results per page), `pages`, `location`, `uule`, `lat`, `lon` and `radius`. Billed per results page returned (see [pricing](https://webscraping.ai/docs#serp)); failed searches are not charged.
 
-Every search runs from one fixed location: `location`, `lat` + `lon`, or `uule`, otherwise the capital of the `gl` country. So repeats and later pages stay consistent. `gl` defaults to the location's country (`"us"` when there is none). `pages` (1–3) fetches consecutive pages starting at `page` as one de-duplicated list, billed per page returned: `position` counts through the combined list and each result gets a `page` key. A run that would go past page 3 stops there and is billed for the pages returned (`pagination.pages_capped` is then `true`).
+Every search runs from one fixed location: `location`, `lat` + `lon`, or `uule`, otherwise the capital of the `gl` country. So repeats and later pages stay consistent. `gl` defaults to the location's country (`"us"` when there is none). `pages` fetches consecutive pages starting at `page` as one de-duplicated list, billed per page returned: `position` counts through the combined list and each result gets a `page` key. The API may stop early (see `pagination`); the current `page`/`pages` limits are in the [API docs](https://webscraping.ai/docs#serp).
 
 - `location` — a name such as `"Austin,Texas,United States"` or `"Austin, TX"` (large cities also match local names, e.g. `"Москва"`), or an `id` from `serpLocations()`. An unknown name returns a 400 (not charged).
 - `uule` — a Google-encoded location (`w+CAIQICI…` or `a+…`).
@@ -99,10 +99,10 @@ foreach ($serp['organic_results'] as $result) {
     printf("%d. [p%d] %s — %s\n", $result['position'], $result['page'], $result['title'], $result['link']);
 }
 
-$nextPage = $serp['pagination']['next'] ?? null; // absent on the last page and after page 3
+$nextPage = $serp['pagination']['next'] ?? null; // absent on the last page
 ```
 
-The decoded array has `search_parameters` (with `location_requested`, `location_used`, `lat`, `lon`, `radius` and `pages` when they apply), `search_information`, `organic_results` (`position`, `title`, `link`, `domain`, `displayed_link`, and optionally `snippet` / `date` / `page`), `related_searches` (optional) and `pagination` (`current`, optional `next`, `pages_returned` when `pages` > 1, and `pages_capped` (`true`) when the run stopped at page 3). Optional keys are omitted rather than set to `null`.
+The decoded array has `search_parameters` (with `location_requested`, `location_used`, `lat`, `lon`, `radius` and `pages` when they apply), `search_information`, `organic_results` (`position`, `title`, `link`, `domain`, `displayed_link`, and optionally `snippet` / `date` / `page`), `related_searches` (optional) and `pagination` (with `pages_returned` when `pages` > 1, and `pages_capped` when the API stopped the run at its page limit). Optional keys are omitted rather than set to `null`.
 
 ### Search locations
 
