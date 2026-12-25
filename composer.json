@@ -19,7 +19,7 @@
         "docs": "https://webscraping.ai/docs"
     },
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "ext-json": "*",
         "psr/http-client": "^1.0",
         "psr/http-factory": "^1.0",
