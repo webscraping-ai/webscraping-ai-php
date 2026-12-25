@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Docs: the `fields()` `result` wrapper is documented in the API spec now, so it is no longer described as a divergence; every value is a string or `null`.
 - Docs: example.com no longer has an `<h1>` (or, without JS, any `<a>`), so the README and `bin/smoke.php` select `title` (and `title`, `p`); the `selectedMultiple()` shape note now says the response holds one array per selector, in request order.
 - `bin/smoke.php`: the `/data` any-site check also accepts a 500 `ai_unavailable`.
+- Docs: `serp()` no longer states numeric `page`/`pages` limits (the old 1–100 and 1–5 are out of date); the current limits are in the API docs (https://webscraping.ai/docs#serp). The `pagination` key list mentions `pages_capped` (`true` when the API stopped a `pages` run at its page limit).
 - CI tests on PHP 8.2 through 8.6 (8.5 and 8.6 added).
 
 ## [4.3.0] — 2026-10-24
