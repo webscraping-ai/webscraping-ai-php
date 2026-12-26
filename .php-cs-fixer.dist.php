@@ -10,7 +10,7 @@ return (new PhpCsFixer\Config())
     ->setRules([
         '@PSR12' => true,
         '@PSR12:risky' => true,
-        '@PHP82Migration' => true,
+        '@PHP83Migration' => true,
         'array_syntax' => ['syntax' => 'short'],
         'declare_strict_types' => true,
         'ordered_imports' => ['sort_algorithm' => 'alpha'],

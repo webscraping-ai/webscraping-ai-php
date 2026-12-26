@@ -9,7 +9,7 @@ The API gives you LLM-powered scraping tools with Chromium JavaScript rendering,
 
 ## Requirements
 
-- PHP 8.2 or newer
+- PHP 8.3 or newer
 - A [PSR-18 HTTP client](https://packagist.org/providers/psr/http-client-implementation) — Guzzle, Symfony HttpClient, or any other implementation
 - A [PSR-17 message factory](https://packagist.org/providers/psr/http-factory-implementation)
 
