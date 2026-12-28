@@ -417,8 +417,8 @@ final class Client
      * @param string|null $uule     Google-encoded location (`w+CAIQICI…` or `a+…`).
      * @param float|null  $lat      Latitude of the search origin in decimal degrees (requires `lon`).
      * @param float|null  $lon      Longitude of the search origin in decimal degrees (requires `lat`).
-     * @param int|null    $radius   Radius in meters around `location` or `lat`/`lon` (server: 1 to 1000).
-     *                              Must be >= 1.
+     * @param int|null    $radius   Radius in meters around `location` or `lat`/`lon`. Must be >= 1;
+     *                              the server checks the upper limit.
      * @return array<int|string, mixed>
      *
      * @throws \InvalidArgumentException When `q` is empty/whitespace-only, `page`, `pages` or `radius`
@@ -478,8 +478,8 @@ final class Client
      *
      * @param string|null $q     Part of a location name, e.g. `"austin"`. Without it, the most
      *                           populous locations are returned.
-     * @param int|null    $limit Maximum number of locations to return (server: 1 to 10, 10 by
-     *                           default). Must be >= 1.
+     * @param int|null    $limit Maximum number of locations to return (10 by default). Must be
+     *                           >= 1; the server checks the upper limit.
      * @return array<int|string, mixed>
      *
      * @throws \InvalidArgumentException When `limit` is < 1 (no request is sent).
