@@ -86,7 +86,7 @@ Every search runs from one fixed location: `location`, `lat` + `lon`, or `uule`,
 - `location` — a name such as `"Austin,Texas,United States"` or `"Austin, TX"` (large cities also match local names, e.g. `"Москва"`), or an `id` from `serpLocations()`. An unknown name returns a 400 (not charged).
 - `uule` — a Google-encoded location (`w+CAIQICI…` or `a+…`).
 - `lat` / `lon` — the search origin in decimal degrees (both required together). Sent as a plain decimal rounded to 7 fractional digits.
-- `radius` — meters around `location` or `lat`/`lon`, 1–1000.
+- `radius` — meters around `location` or `lat`/`lon`.
 
 The client validates before sending: an empty or whitespace-only `q`, a `page`, `pages` or `radius` below 1, or a NAN/infinite `lat`/`lon` throws `\InvalidArgumentException` and no request (or charge) is made. Ranges and combinations (`location` with `uule`, `lat` without `lon`, …) are checked by the server, which rejects them with a 400 (not billed).
 
@@ -106,7 +106,7 @@ The decoded array has `search_parameters` (with `location_requested`, `location_
 
 ### Search locations
 
-`serpLocations()` looks up names for `location`. It is free and needs no API key on the server. It returns up to 10 locations (`limit`, 1–10), most populous first, each with `id`, `google_id`, `google_parent_id` (absent or `null` for countries), `name`, `canonical_name`, `country_code`, `target_type` (e.g. `City`, `State`, `Country`), `reach` (approximate population) and `gps` (`[longitude, latitude]`). It matches English names (e.g. `petersburg`). Pass `canonical_name` (or `id`) to `serp()` as `location`:
+`serpLocations()` looks up names for `location`. It is free and needs no API key on the server. It returns matching locations, most populous first (`limit` caps the count, 10 by default), each with `id`, `google_id`, `google_parent_id` (absent or `null` for countries), `name`, `canonical_name`, `country_code`, `target_type` (e.g. `City`, `State`, `Country`), `reach` (approximate population) and `gps` (`[longitude, latitude]`). It matches English names (e.g. `petersburg`). Pass `canonical_name` (or `id`) to `serp()` as `location`:
 
 ```php
 $locations = $client->serpLocations(q: 'austin', limit: 3);
